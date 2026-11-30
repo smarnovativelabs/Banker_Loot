@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   level: 2
   displayName: Casino
-  rewardCash: 400
+  rewardCash: 1000
   scene: {fileID: 102900000, guid: 42b3d6dc9c216e0409d8ca754702c477, type: 3}
   scenePath: Assets/_Project/Scenes/Level_2 Casino.unity
   heapPointPrefab: {fileID: 6908454016476151955, guid: 8d2f6b1c4e3a4f7b8c9d2e3f4a5b6c72, type: 3}
+  extraHeapPointPrefabs: []
+  minPileShare: 0.35
   playerSpawnPointPrefab: {fileID: 3303966015885098150, guid: 9e3a7c2d5f4b4a8c9dae3f4a5b6c7d83, type: 3}
   noteTypes:
   - noteId: 100-Dollar

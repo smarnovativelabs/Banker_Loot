@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   level: 3
   displayName: Haunted Mansion
-  rewardCash: 600
+  rewardCash: 5000
   scene: {fileID: 102900000, guid: 00a03fc784cd7564aacea69f57a80600, type: 3}
   scenePath: Assets/_Project/Scenes/Level_3 Haunted Mansion.unity
   heapPointPrefab: {fileID: 7620457476033962411, guid: 4868f3fb4aacd5c4989227e8528faefb, type: 3}
