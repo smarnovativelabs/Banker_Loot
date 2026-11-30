@@ -175,7 +175,8 @@ public class NoteHeapManager : MonoBehaviour
             return;
         var _point = Instantiate(CurrentLevel.playerSpawnPointPrefab);
         _point.name = CurrentLevel.playerSpawnPointPrefab.name;
-        Controlsmanager.instance.ChangePlayerPosition(_point.transform);
+        // same as the food game: move the player, then re-seat the camera so it takes the point's rotation too
+        Controlsmanager.instance.SpawnPlayerAt(_point.transform);
     }
 
     /// <summary>Spawns the level's heap point prefab and uses it as the heap root (the scene's own heapRoot is only a fallback).</summary>

@@ -1205,7 +1205,7 @@ MonoBehaviour:
   kinematicCharacterMotor: {fileID: 6293913075230820855}
   touchpad: {fileID: 8081993481657323766}
   charactercontroller: {fileID: 7231075302584189856}
-  controllerinputmanager: {fileID: 0}
+  controllerinputmanager: {fileID: 6735931415755565477}
   joystick: {fileID: 4480957983403939052}
   characterMoveSpeed: 0
   crosshair: {fileID: 3559879426606015819}
