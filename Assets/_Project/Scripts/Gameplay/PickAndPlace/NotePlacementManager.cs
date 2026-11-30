@@ -320,9 +320,15 @@ public class NotePlacementManager : MonoBehaviour
             // the settled pose, not the transform: a note placed a moment ago is still gliding to its spot
             Vector3 _basePosition = _anchor.placedPosition;
             previewYaw = _anchor.placedRotation.eulerAngles.y + userYaw;
+            float _rise = _count * pileStep;
+            if (_surface.maxPileHeight > 0f)
+            {
+                // the tower stops growing at the surface's limit (a locker's ceiling): more notes still go in, at the top
+                _rise = Mathf.Min(_rise, Mathf.Max(0f, _surface.maxPileHeight - _halfThickness * 2f - surfaceOffset));
+            }
             previewPosition = new Vector3(
                 _basePosition.x,
-                _surface.TopY + _halfThickness + surfaceOffset + _count * pileStep,
+                _surface.TopY + _halfThickness + surfaceOffset + _rise,
                 _basePosition.z);
             previewValid = true;
         }

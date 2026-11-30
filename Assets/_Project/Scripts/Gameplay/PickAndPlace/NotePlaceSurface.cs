@@ -16,6 +16,11 @@ public class NotePlaceSurface : MonoBehaviour
     [Tooltip("Unique name used by the note saving. Leave empty to use the hierarchy path (breaks when the object is renamed or moved)")]
     public string surfaceId;
 
+    [Header("Pile")]
+    [Tooltip("Highest a note tower may look (meters above the surface). Notes can still be added past it, they just stop " +
+             "raising the tower. 0 = no limit. Lockers measure this themselves when it is 0.")]
+    public float maxPileHeight = 0f;
+
     [Header("Grid")]
     [Tooltip("Divide the surface into cells the size of a note: the note snaps to the nearest cell and always lies the same way")]
     public bool snapToGrid = true;

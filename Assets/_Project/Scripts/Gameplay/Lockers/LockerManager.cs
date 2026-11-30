@@ -51,6 +51,12 @@ public class LockerManager : MonoBehaviour
     [Tooltip("Direction the doors face when a door has no locker body as its parent (one body for the whole wall). Ejected notes fly this way.")]
     public Vector3 fallbackOutward = Vector3.zero;
 
+    [Header("Pile")]
+    [Tooltip("Free space (meters) kept between the top of a note tower and the locker's ceiling. The tower stops growing there, notes can still be added.")]
+    public float pileHeadroom = 0.04f;
+    [Tooltip("Tower height limit (meters) used when the locker's ceiling cannot be found")]
+    public float fallbackPileHeight = 0.2f;
+
     [Header("Labels")]
     [Tooltip("Turn the label texts to the player (for floating labels). The texts of the locker board stay flat on the board.")]
     public bool billboardLabels = false;
@@ -90,6 +96,10 @@ public class LockerManager : MonoBehaviour
             if (_locker.surface != null)
             {
                 _locker.surface.rejectReason = _note => RejectReason(_captured, _note);
+                if (_locker.surface.maxPileHeight <= 0f)
+                {
+                    _locker.surface.maxPileHeight = MeasurePileLimit(_locker.surface);
+                }
             }
         }
         registerRoutine = StartCoroutine(RegisterSaving());
@@ -101,6 +111,46 @@ public class LockerManager : MonoBehaviour
             gameObject.AddComponent<LockerNoteBalancer>();
         }
     }
+
+    #region Pile height
+    /// <summary>
+    /// How high a note tower may get in the locker: the free height up to the locker's ceiling (or the top of its place
+    /// zone), minus pileHeadroom. Notes keep going in past it, the tower just stops growing.
+    /// </summary>
+    float MeasurePileLimit(NotePlaceSurface _surface)
+    {
+        float _floorY = _surface.TopY;
+        var _surfaceBox = _surface.GetComponent<BoxCollider>();
+        Vector3 _center = _surfaceBox != null ? _surfaceBox.bounds.center : _surface.transform.position;
+        Vector3 _origin = new Vector3(_center.x, _floorY + 0.01f, _center.z);
+
+        float _ceiling = float.MaxValue;
+        var _hits = Physics.RaycastAll(_origin, Vector3.up, 3f, ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < _hits.Length; i++)
+        {
+            var _collider = _hits[i].collider;
+            // skip the locker's own floor and any notes already lying in it
+            if (_collider.transform.IsChildOf(_surface.transform)
+                || _collider.GetComponentInParent<PickableNote>() != null)
+                continue;
+            _ceiling = Mathf.Min(_ceiling, _hits[i].point.y);
+        }
+
+        // also never higher than the place zone of the locker
+        var _colliders = _surface.GetComponentsInChildren<Collider>(true);
+        for (int i = 0; i < _colliders.Length; i++)
+        {
+            if (_colliders[i].isTrigger)
+            {
+                _ceiling = Mathf.Min(_ceiling, _colliders[i].bounds.max.y);
+            }
+        }
+
+        if (_ceiling == float.MaxValue)
+            return fallbackPileHeight;
+        return Mathf.Max(0.02f, _ceiling - _floorY - pileHeadroom);
+    }
+    #endregion
 
     #region Need
     /// <summary>The direction the locker door faces (notes that are ejected fly this way).</summary>
