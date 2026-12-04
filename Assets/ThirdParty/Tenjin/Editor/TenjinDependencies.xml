@@ -3,4 +3,7 @@
     <androidPackages>
         <androidPackage spec="com.tenjin:android-sdk:1.16.1" />
     </androidPackages>
+    <iosPods>
+        <iosPod name="TenjinSDK" version="1.12.24" />
+    </iosPods>
 </dependencies>
