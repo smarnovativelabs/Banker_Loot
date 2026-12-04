@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GoogleMobileAdsSettings
   m_EditorClassIdentifier: GoogleMobileAds.Editor::GoogleMobileAds.Editor.GoogleMobileAdsSettings
   adMobAndroidAppId: ca-app-pub-9058006185556068~2925334129
-  adMobIOSAppId: ca-app-pub-9058006185556068~5453556784
+  adMobIOSAppId: ca-app-pub-9058006185556068~7448394849
   enableKotlinXCoroutinesPackagingOption: 1
   enableGradleBuildPostProcessor: 1
   disableOptimizeInitialization: 0

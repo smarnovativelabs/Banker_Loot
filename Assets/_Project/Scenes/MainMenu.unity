@@ -6182,8 +6182,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 531a2e9c1ed3a4547a9d41c4d2094a46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  iosInterstitialAdUnitId: 1bc41ac68d10b304
-  iosRewardedAdUnitId: 1ec362778d3be8f4
+  iosInterstitialAdUnitId: b55365a4a556bd14
+  iosRewardedAdUnitId: 89b518d4cf6a116d
   iosRewardedInterstitialAdUnitId: ENTER_IOS_REWARD_INTER_AD_UNIT_ID_HERE
   iosBannerAdUnitId: ENTER_IOS_BANNER_AD_UNIT_ID_HERE
   iosMRecAdUnitId: ENTER_IOS_MREC_AD_UNIT_ID_HERE
@@ -19924,7 +19924,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tenjinAndroidKey: VRESVXXBLHUBX5VHK31AVB7D5DXWIYYL
-  tenjinIosKey: TW7T46A9F3H6XXYF2XVK6NGWJMOTVDN7
+  tenjinIosKey: XMF6HMES2XZFQAPSORNXADK4W1M1NGSD
   revenueDataURL: https://docs.google.com/spreadsheets/d/e/2PACX-1vQQB5Agp8cKvZUGEzEZbPHghH_-vORLDDgzBKFuc0rt7IWk0aM9l3LrosSQ6GLtMQ-acXYwduK3xsKv/pub?output=tsv
   tenjinKey: 
   testDeviceIds:
